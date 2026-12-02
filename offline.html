@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بدون اتصال — مجلس القرآن الكريم</title>
+  <style>
+    :root {
+      --emerald-900: #0B3B2D;
+      --emerald-800: #0F4C3A;
+      --gold-500: #C9A24B;
+      --bg-page: #FAF6EC;
+      --ink-primary: #192A24;
+      --ink-secondary: #485A52;
+    }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem;
+      font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 76, 58, 0.15);
+      border-radius: 20px;
+      padding: 2.5rem 1.5rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(11, 59, 45, 0.08);
+    }
+    .icon {
+      color: var(--gold-500);
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--emerald-900);
+      margin: 0 0 0.5rem;
+    }
+    p {
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin: 0 0 1.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--emerald-800);
+      color: #FFFFFF;
+      padding: 0.75rem 1.75rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 76, 58, 0.2);
+      min-height: 44px;
+      min-width: 44px;
+    }
+    img, video, iframe, embed, object { max-width: 100%; }
+    img, video { height: auto; }
+    @media (max-width: 760px) {
+      body, p, .btn { font-size: 16px; }
+      body { overflow-x: hidden; }
+    }
+    .btn:hover {
+      background: var(--emerald-900);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v3M4 14c0-5 3.5-9 8-9s8 4 8 9v6H4v-6z"/>
+        <path d="M9 20v-4a3 3 0 0 1 6 0v4"/>
+        <path d="M2 20h20"/>
+      </svg>
+    </div>
+    <h1>أنت غير متصل بالإنترنت حالياً</h1>
+    <p>
+      يعمل التطبيق بكفاءة كاملة في الوضع المحلي (Offline-First). يمكنك الاستمرار في مراجعة البيانات والجلسات المحفوظة محلياً، وستتم المزامنة تلقائياً فور عودة الاتصال.
+    </p>
+    <a href="./index.html" class="btn">
+      فتح التطبيق من الذاكرة المحلية
+    </a>
+  </div>
+</body>
+</html>

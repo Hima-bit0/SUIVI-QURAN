@@ -1,0 +1,922 @@
+[
+  {
+    "screen": "accueil_public",
+    "text": "بحث سريع (/)",
+    "tag": "button",
+    "selector": "#header-search-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "المظهر والخط",
+    "tag": "button",
+    "selector": "#header-theme-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "دخول المشرف",
+    "tag": "button",
+    "selector": "#header-admin-login-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "استكشف المجالس المتاحة",
+    "tag": "a",
+    "selector": ".v3-btn-cta.v3-btn-cta-gold",
+    "href": "#public-majalis-section",
+    "hasClickListener": "#public-majalis-section",
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "البحث السريع (/)",
+    "tag": "button",
+    "selector": "#hero-quick-search-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "الإحصائيات",
+    "tag": "a",
+    "selector": ".v3-card-btn",
+    "href": "#/majlis/1795392986872-9x7nj01kb/stats",
+    "hasClickListener": "#/majlis/1795392986872-9x7nj01kb/stats",
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "الجلسات",
+    "tag": "a",
+    "selector": ".v3-card-btn.v3-card-btn-primary",
+    "href": "#/majlis/1795392986872-9x7nj01kb/sessions",
+    "hasClickListener": "#/majlis/1795392986872-9x7nj01kb/sessions",
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "مشاركة",
+    "tag": "button",
+    "selector": ".v3-card-btn.v3-public-share-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "نسخ الحديث",
+    "tag": "button",
+    "selector": "#v3-copy-quote-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "مشاركة",
+    "tag": "button",
+    "selector": "#v3-share-quote-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "كيف يُحسب التأخر في الجلسات؟",
+    "tag": "button",
+    "selector": ".v3-faq-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "من يستطيع الاطلاع على بيانات ا",
+    "tag": "button",
+    "selector": ".v3-faq-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "ماذا يعني غائب بعذر؟",
+    "tag": "button",
+    "selector": ".v3-faq-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "كيف يعمل التطبيق بدون اتصال با",
+    "tag": "button",
+    "selector": ".v3-faq-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "كيف أثبّت التطبيق على شاشة اله",
+    "tag": "button",
+    "selector": ".v3-faq-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "الرئيسية",
+    "tag": "a",
+    "selector": "a",
+    "href": "#/",
+    "hasClickListener": "#/",
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "المجالس العامة",
+    "tag": "a",
+    "selector": "a",
+    "href": "#public-majalis-section",
+    "hasClickListener": "#public-majalis-section",
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "دخول المشرف",
+    "tag": "a",
+    "selector": "a",
+    "href": "#/admin",
+    "hasClickListener": "#/admin",
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "تعديل المظهر والخط",
+    "tag": "button",
+    "selector": "#footer-settings-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "accueil_public",
+    "text": "البحث السريع (/)",
+    "tag": "button",
+    "selector": "#footer-search-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "البحث السريع (/)",
+    "tag": "button",
+    "selector": "#header-search-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "المظهر والخط",
+    "tag": "button",
+    "selector": "#header-theme-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "المشرف العام (HIMA)",
+    "tag": "button",
+    "selector": "#header-user-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "العام",
+    "tag": "a",
+    "selector": "#header-view-public-btn",
+    "href": "#/",
+    "hasClickListener": "#/",
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "إضافة مجلس جديد",
+    "tag": "button",
+    "selector": "#add-majlis-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "المجلس الأول 13 عضو إعدادات آخ",
+    "tag": "div",
+    "selector": ".card.majlis-card-row",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "إعدادات",
+    "tag": "button",
+    "selector": ".btn-secondary.btn-sm",
+    "href": null,
+    "hasClickListener": true,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "مجالسي",
+    "tag": "button",
+    "selector": ".nav-btn.active",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "التقويم",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "الإحصائيات",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "الأعضاء",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majalis_home",
+    "text": "الإعدادات",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "البحث السريع (/)",
+    "tag": "button",
+    "selector": "#header-search-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "المظهر والخط",
+    "tag": "button",
+    "selector": "#header-theme-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "المشرف العام (HIMA)",
+    "tag": "button",
+    "selector": "#header-user-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "العام",
+    "tag": "a",
+    "selector": "#header-view-public-btn",
+    "href": "#/",
+    "hasClickListener": "#/",
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "مشاركة",
+    "tag": "button",
+    "selector": "#v3-share-majlis-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "تسجيل الحضور",
+    "tag": "a",
+    "selector": ".v3-btn-cta.v3-btn-cta-gold",
+    "href": "#/attendance",
+    "hasClickListener": "#/attendance",
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "نظرة عامة",
+    "tag": "button",
+    "selector": ".v3-tab-pill.active",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "الجلسات السابقة (0)",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "الأعضاء والمواظبون (13)",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "الرسوم البيانية المتقدمة",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "الجدول الأسبوعي",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "إعدادات المجلس",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "مجالسي",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "التقويم",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "الإحصائيات",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "الأعضاء",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "majlis_dashboard_overview",
+    "text": "الإعدادات",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "البحث السريع (/)",
+    "tag": "button",
+    "selector": "#header-search-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "المظهر والخط",
+    "tag": "button",
+    "selector": "#header-theme-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "المشرف العام (HIMA)",
+    "tag": "button",
+    "selector": "#header-user-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "العام",
+    "tag": "a",
+    "selector": "#header-view-public-btn",
+    "href": "#/",
+    "hasClickListener": "#/",
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "مشاركة",
+    "tag": "button",
+    "selector": "#v3-share-majlis-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "تسجيل الحضور",
+    "tag": "a",
+    "selector": ".v3-btn-cta.v3-btn-cta-gold",
+    "href": "#/attendance",
+    "hasClickListener": "#/attendance",
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "نظرة عامة",
+    "tag": "button",
+    "selector": ".v3-tab-pill.active",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "calendar",
+    "text": "الجلسات السابقة (0)",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "calendar",
+    "text": "الأعضاء والمواظبون (13)",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "calendar",
+    "text": "الرسوم البيانية المتقدمة",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "calendar",
+    "text": "الجدول الأسبوعي",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "إعدادات المجلس",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "مجالسي",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "التقويم",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "الإحصائيات",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "الأعضاء",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "calendar",
+    "text": "الإعدادات",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "البحث السريع (/)",
+    "tag": "button",
+    "selector": "#header-search-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "المظهر والخط",
+    "tag": "button",
+    "selector": "#header-theme-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "المشرف العام (HIMA)",
+    "tag": "button",
+    "selector": "#header-user-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "العام",
+    "tag": "a",
+    "selector": "#header-view-public-btn",
+    "href": "#/",
+    "hasClickListener": "#/",
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "مشاركة",
+    "tag": "button",
+    "selector": "#v3-share-majlis-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "تسجيل الحضور",
+    "tag": "a",
+    "selector": ".v3-btn-cta.v3-btn-cta-gold",
+    "href": "#/attendance",
+    "hasClickListener": "#/attendance",
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "نظرة عامة",
+    "tag": "button",
+    "selector": ".v3-tab-pill.active",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "statistics",
+    "text": "الجلسات السابقة (0)",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "statistics",
+    "text": "الأعضاء والمواظبون (13)",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "statistics",
+    "text": "الرسوم البيانية المتقدمة",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": true,
+    "topElement": "BUTTON.nav-btn"
+  },
+  {
+    "screen": "statistics",
+    "text": "الجدول الأسبوعي",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "إعدادات المجلس",
+    "tag": "button",
+    "selector": ".v3-tab-pill",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": null,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "مجالسي",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "التقويم",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "الإحصائيات",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "الأعضاء",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "statistics",
+    "text": "الإعدادات",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "admins_management",
+    "text": "المشرف العام (HIMA)",
+    "tag": "button",
+    "selector": "#header-user-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "admins_management",
+    "text": "➔ رجوع",
+    "tag": "a",
+    "selector": ".btn-sm.btn-secondary",
+    "href": "#/admin",
+    "hasClickListener": "#/admin",
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "admins_management",
+    "text": "إضافة مشرف جديد",
+    "tag": "button",
+    "selector": "#add-new-admin-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "admins_management",
+    "text": "كلمة المرور",
+    "tag": "button",
+    "selector": ".btn-sm.btn-secondary.reset-pw-admin-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "admins_management",
+    "text": "مجالسي",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "admins_management",
+    "text": "التقويم",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "admins_management",
+    "text": "الإحصائيات",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "admins_management",
+    "text": "الأعضاء",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  },
+  {
+    "screen": "admins_management",
+    "text": "الإعدادات",
+    "tag": "button",
+    "selector": ".nav-btn",
+    "href": null,
+    "hasClickListener": false,
+    "isCovered": false,
+    "topElement": null
+  }
+]

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F4C3A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="مجلس القرآن">
+  <meta name="description" content="نظام إدارة حضور مجلس القرآن الكريم">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>مجلس القرآن الكريم — تسجيل الحضور</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- الخطوط العربية (مع خطوط نظام احتياطية) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Cairo:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+  <!-- Open Graph & Social Sharing -->
+  <meta property="og:title" content="مجلس القرآن الكريم — تسجيل الحضور">
+  <meta property="og:description" content="منظومة متكاملة لمتابعة حضور وغياب مدارسة القرآن الكريم">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Chart.js (مكتبة الرسوم البيانية - نسخة محلية تامة الاستقرار أوفلاين مع احتياطي شبكي) -->
+  <script src="js/chart.umd.min.js?v=4.0.3"></script>
+  <script>
+    if (typeof Chart === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- أنظمة التصميم والمتغيرات (الإصدار الثالث) -->
+  <link rel="stylesheet" href="css/tokens.css?v=4.0.3">
+  <link rel="stylesheet" href="css/animations.css?v=4.0.3">
+  <link rel="stylesheet" href="css/components.css?v=4.0.3">
+  <link rel="stylesheet" href="css/styles.css?v=4.0.3">
+  <link rel="stylesheet" href="css/mobile.css?v=4.0.3">
+  <link rel="stylesheet" href="css/buttons.css?v=4.0.3">
+
+  <style>
+    /* خلفية بزخرفة هندسية إسلامية خفيفة */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        repeating-conic-gradient(
+          rgba(201, 162, 75, 0.03) 0% 25%,
+          transparent 0% 50%
+        );
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #app { position: relative; z-index: 1; }
+
+    /* شاشة الترحيب والتحميل */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: #0F4C3A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.4s ease;
+    }
+    .splash-basmala {
+      font-family: 'Reem Kufi', 'Traditional Arabic', serif;
+      font-size: 1.3rem;
+      color: #C9A24B;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .splash-title {
+      font-family: 'Reem Kufi', 'Traditional Arabic', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-align: center;
+      margin-bottom: 0.3rem;
+    }
+    .splash-subtitle {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .splash-ornament {
+      font-size: 3.2rem;
+      margin-bottom: 1rem;
+      color: #C9A24B;
+      animation: pulse 2s infinite;
+    }
+    .splash-loader {
+      width: 44px;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .splash-loader-bar {
+      height: 100%;
+      background: #C9A24B;
+      border-radius: 2px;
+      animation: loadBar 1.2s ease forwards;
+    }
+    @keyframes loadBar {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+  <!-- رسالة خطأ البدء المرئية في حال حدوث أي استثناء -->
+  <div id="startup-error" style="display:none; position:fixed; inset:0; background:#FAF6EC; z-index:999999; padding:2rem; direction:rtl; font-family:'Cairo','Segoe UI',Tahoma,sans-serif; text-align:center;">
+    <div style="max-width:520px; margin:3rem auto; background:#fff; padding:2rem; border-radius:1rem; box-shadow:0 8px 30px rgba(0,0,0,0.12); border:2px solid #C0392B;">
+      <div style="margin-bottom:1rem; color:#C0392B;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h2 style="color:#C0392B; margin-bottom:0.75rem; font-family:'Reem Kufi','Cairo',sans-serif;">حدث خطأ أثناء تشغيل التطبيق</h2>
+      <p id="startup-error-msg" style="color:#555; margin-bottom:1.5rem; word-break:break-word; line-height:1.6;"></p>
+      <button onclick="location.reload()" style="background:#0F4C3A; color:#fff; border:none; padding:0.75rem 1.8rem; border-radius:0.5rem; font-size:1rem; cursor:pointer; font-weight:bold; font-family:inherit;">
+        إعادة تحميل الصفحة
+      </button>
+    </div>
+  </div>
+
+  <!-- شاشة الترحيب -->
+  <div id="splash-screen" role="status" aria-label="جارٍ تحميل التطبيق">
+    <div class="splash-ornament" aria-hidden="true">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M4 14c0-5 3.5-9 8-9s8 4 8 9v6H4v-6z"/><path d="M9 20v-4a3 3 0 0 1 6 0v4"/><path d="M2 20h20"/></svg>
+    </div>
+    <div class="splash-basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="splash-title">مجلس القرآن الكريم</div>
+    <div class="splash-subtitle">نظام إدارة الحضور والغياب</div>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- التطبيق الرئيسي -->
+  <div id="app" role="application" aria-label="تطبيق مجلس القرآن الكريم"></div>
+
+  <!-- تسجيل Service Worker بأمان (فقط عبر http أو https، أبداً عبر file://) -->
+  <script>
+    (function() {
+      // 1. Service Worker يعمل فقط على البروتوكولات الآمنة (http / https)
+      if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+        var refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function() {
+          if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+          }
+        });
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('./sw.js?v=4.0.3')
+            .then(function(reg) {
+              reg.update();
+              console.log('✔ Service Worker مُسجّل بنجاح (v4.0.3)');
+            })
+            .catch(function(err) {
+              console.warn('⚠ Service Worker:', err);
+            });
+        });
+      }
+
+      // 2. مؤقت أمان لشاشة الترحيب (يمنع بقاء الصفحة معلقة)
+      setTimeout(function() {
+        var splash = document.getElementById('splash-screen');
+        if (splash) {
+          splash.style.opacity = '0';
+          setTimeout(function() { if (splash.parentNode) splash.remove(); }, 400);
+        }
+      }, 2500);
+    })();
+  </script>
+
+  <!-- ملف الإعدادات الخارجية والرابط البرمجي لـ Google Apps Script -->
+  <script src="js/config.js?v=4.0.3"></script>
+
+  <!-- كود التطبيق المجمّع الكلاسيكي (يعمل بدون خادم عبر file:// وأيضاً عبر http://) -->
+  <script src="js/bundle.js?v=4.0.3"></script>
+</body>
+</html>

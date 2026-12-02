@@ -1,0 +1,888 @@
+/**
+ * buttons.css — نظام الأزرار الموحد لمجلس القرآن الكريم (الإصدار 3.2)
+ * تصميم أندلسي فاخر: زمردي، ذهب، عاج
+ * 100% عربي RTL — خصائص منطقية — بدون emoji — بدون letter-spacing
+ */
+
+:root {
+  --ivory: #FAF6EC;
+  --gold-300: #E3C987;
+  --gold-400: #D9B55C;
+  --gold-500: #C9A24B;
+  --gold-600: #B8892F;
+  --gold-700: #966C1E;
+  --em-950: #06231A;
+  --em-900: #0B3B2D;
+  --em-800: #0F4C3A;
+  --em-700: #15634D;
+  --em-600: #1F7A5C;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bd: rgba(255, 255, 255, 0.16);
+  --glass-bg-hover: rgba(255, 255, 255, 0.16);
+  --glass-bd-hover: rgba(227, 201, 135, 0.55);
+  --glass-bg-active: rgba(255, 255, 255, 0.22);
+}
+
+/* ============================================================
+   1. الفئة الأساسية المشتركة (Base Button)
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  border: 1px solid transparent;
+  transition: background 0.15s ease,
+              border-color 0.15s ease,
+              transform 0.12s ease,
+              box-shadow 0.15s ease,
+              opacity 0.15s ease;
+  vertical-align: middle;
+  min-height: 44px;
+  padding-inline: 18px;
+}
+
+.btn:active,
+.btn.is-active {
+  transform: scale(0.96);
+}
+
+.btn:focus-visible,
+.btn.is-focus {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+}
+
+/* منع الهالات العالقة عند اللمس على الأجهزة الذكية */
+.btn, .hbtn, .btn-glass, .sync-chip, .user-account-chip, .header-search-pill, .segmented-btn, .nav-btn {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:focus:not(:focus-visible),
+.hbtn:focus:not(:focus-visible),
+.btn-glass:focus:not(:focus-visible),
+.sync-chip:focus:not(:focus-visible),
+.user-account-chip:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.btn[disabled],
+.btn.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.btn svg {
+  inline-size: 20px;
+  block-size: 20px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+/* شيفرون القوائم الدوار */
+.btn .chevron,
+.hchip .chevron {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-inline-start: 4px;
+}
+.btn[aria-expanded="true"] .chevron,
+.hchip[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+/* حالة التحميل */
+.btn[aria-busy="true"],
+.btn.is-loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+.btn[aria-busy="true"]::after,
+.btn.is-loading::after {
+  content: "";
+  position: absolute;
+  inline-size: 18px;
+  block-size: 18px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.75s linear infinite;
+  color: var(--ivory);
+}
+.btn-secondary[aria-busy="true"]::after,
+.btn-secondary.is-loading::after,
+.btn-ghost[aria-busy="true"]::after,
+.btn-ghost.is-loading::after {
+  color: var(--em-800);
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   2. المتغيرات والأنماط (Variants)
+   ============================================================ */
+
+/* أ. Primary (تدرج ذهبي عميق إلى برونزي - فريد لكل شاشة) */
+.btn-primary {
+  background: linear-gradient(135deg, #C9A24B 0%, #B8892F 50%, #966C1E 100%);
+  color: #FFFFFF;
+  border-color: rgba(227, 201, 135, 0.45);
+  box-shadow: 0 4px 14px rgba(184, 137, 47, 0.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover,
+  .btn-primary.is-hover {
+    background: linear-gradient(135deg, #D9B55C 0%, #C9A24B 50%, #A77924 100%);
+    border-color: rgba(227, 201, 135, 0.75);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(184, 137, 47, 0.45), 0 0 0 4px rgba(201, 162, 75, 0.15);
+  }
+}
+.btn-primary:active,
+.btn-primary.is-active {
+  background: linear-gradient(135deg, #B8892F 0%, #966C1E 100%);
+  transform: scale(0.96);
+  box-shadow: 0 2px 6px rgba(184, 137, 47, 0.3);
+}
+
+/* ب. Secondary (مفرغ بإطار زمردي، أو صلب) */
+.btn-secondary {
+  background: var(--bg-surface, #FFFFFF);
+  color: var(--em-800);
+  border: 1.5px solid var(--em-800);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover,
+  .btn-secondary.is-hover {
+    background: rgba(15, 76, 58, 0.06);
+    border-color: var(--em-700);
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 4px rgba(15, 76, 58, 0.1);
+  }
+}
+.btn-secondary:active,
+.btn-secondary.is-active {
+  background: rgba(15, 76, 58, 0.12);
+  transform: scale(0.96);
+}
+
+.btn-secondary-solid {
+  background: var(--em-800);
+  color: #FFFFFF;
+  border: 1px solid var(--em-700);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary-solid:hover,
+  .btn-secondary-solid.is-hover {
+    background: var(--em-700);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(11, 59, 45, 0.3), 0 0 0 4px rgba(15, 76, 58, 0.12);
+  }
+}
+.btn-secondary-solid:active,
+.btn-secondary-solid.is-active {
+  background: var(--em-900);
+  transform: scale(0.96);
+}
+
+/* ج. Glass (للهيدر والأسطح الداكنة) */
+.btn-glass,
+.hbtn,
+.hchip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-bd);
+  color: var(--ivory);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-glass:hover,
+  .btn-glass.is-hover,
+  .hbtn:hover,
+  .hbtn.is-hover,
+  .hchip:hover,
+  .hchip.is-hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-bd-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 4px rgba(201, 162, 75, 0.14);
+    color: #FFFFFF;
+  }
+}
+.btn-glass:active,
+.btn-glass.is-active,
+.hbtn:active,
+.hbtn.is-active,
+.hchip:active,
+.hchip.is-active {
+  background: var(--glass-bg-active);
+  transform: scale(0.96);
+}
+.btn-glass[aria-expanded="true"],
+.hbtn[aria-expanded="true"],
+.hchip[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--gold-300);
+}
+
+/* د. Ghost (بدون خلفية) */
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-secondary, #485A52);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover,
+  .btn-ghost.is-hover {
+    background: rgba(15, 76, 58, 0.08);
+    color: var(--em-900);
+    transform: translateY(-1px);
+  }
+}
+.btn-ghost:active,
+.btn-ghost.is-active {
+  background: rgba(15, 76, 58, 0.14);
+  transform: scale(0.96);
+}
+
+/* هـ. Danger (أحمر رزين للإجراءات الهدامة) */
+.btn-danger {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #B91C1C;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-danger:hover,
+  .btn-danger.is-hover {
+    background: #B91C1C;
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18);
+  }
+}
+.btn-danger:active,
+.btn-danger.is-active {
+  background: #991B1B;
+  transform: scale(0.96);
+}
+
+.btn-danger-soft {
+  background: #FEE2E2;
+  color: #DC2626;
+  border: 1px solid #FCA5A5;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-danger-soft:hover,
+  .btn-danger-soft.is-hover {
+    background: #DC2626;
+    color: #FFFFFF;
+    border-color: #DC2626;
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15);
+  }
+}
+
+/* ============================================================
+   3. الأشكال الخاصة (Shapes: Icon, Chip, Segmented)
+   ============================================================ */
+
+/* زر أيقونة دائري */
+.btn-icon,
+.hbtn {
+  inline-size: 44px;
+  block-size: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+}
+.btn-icon svg,
+.hbtn svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+/* رقاقة / كبسولة */
+.btn-chip,
+.hchip {
+  border-radius: 999px;
+  padding-inline: 14px 18px;
+  gap: 8px;
+  block-size: 44px;
+}
+
+/* أزرار مقسمة (Segmented Control) */
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-surface-sunken, #F3ECE0);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 4px;
+  border: 1px solid var(--border-subtle, rgba(15, 76, 58, 0.1));
+}
+.segmented-control.dark-mode {
+  background: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.segmented-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary, #485A52);
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .segmented-btn:hover {
+    color: var(--em-900);
+  }
+}
+.segmented-btn.active,
+.segmented-btn[aria-selected="true"] {
+  background: var(--bg-surface, #FFFFFF);
+  color: var(--em-900);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.segmented-control.dark-mode .segmented-btn {
+  color: rgba(255, 255, 255, 0.7);
+}
+.segmented-control.dark-mode .segmented-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border: 1px solid var(--gold-300);
+}
+
+/* تحضير أزرار الحضور المقسمة (حاضر / متأخر / غائب) */
+.segmented-btn-present.active {
+  background: #15803D !important;
+  color: #FFFFFF !important;
+}
+.segmented-btn-late.active {
+  background: #D97706 !important;
+  color: #FFFFFF !important;
+}
+.segmented-btn-absent.active {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+}
+
+/* ============================================================
+   4. المقاسات (Sizes)
+   ============================================================ */
+.btn-sm,
+.btn-icon.btn-sm {
+  min-height: 36px;
+  min-width: 36px;
+  inline-size: auto;
+  block-size: 36px;
+  padding-inline: 12px;
+  font-size: 0.84rem;
+  border-radius: 10px;
+}
+.btn-icon.btn-sm {
+  inline-size: 36px;
+  padding: 0;
+  border-radius: 999px;
+}
+.btn-sm svg {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.btn-md {
+  min-height: 44px;
+  block-size: 44px;
+  padding-inline: 18px;
+  font-size: 0.94rem;
+}
+
+.btn-lg,
+.btn-large {
+  min-height: 52px;
+  block-size: 52px;
+  padding-inline: 24px;
+  font-size: 1.05rem;
+  border-radius: 16px;
+}
+.btn-lg svg {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+/* شاشات اللمس والمحمول (≥ 48px) */
+@media (pointer: coarse), (max-width: 640px) {
+  .btn,
+  .btn-icon,
+  .hbtn,
+  .hchip {
+    min-height: 48px;
+  }
+  .btn-icon,
+  .hbtn {
+    inline-size: 48px;
+    block-size: 48px;
+    min-width: 48px;
+  }
+}
+
+/* ============================================================
+   5. شارة العد (Badge)
+   ============================================================ */
+.btn-badge {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  min-inline-size: 18px;
+  block-size: 18px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: var(--gold-500);
+  color: #382402;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.btn-badge-danger {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+/* ============================================================
+   6. إمكانية الوصول والحركة الخفيفة (Accessibility)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .hbtn,
+  .hchip,
+  .chevron,
+  .segmented-btn {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   7. شريط الهيدر المعماري وتنسيقاته (Header Architecture)
+   ============================================================ */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-block-size: 64px;
+  block-size: 64px;
+  padding-inline: clamp(12px, 2.5vw, 32px);
+  padding-block-start: env(safe-area-inset-top, 0);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  background:
+    radial-gradient(900px 120px at 50% -40px, rgba(201, 162, 75, 0.18), transparent 70%),
+    linear-gradient(180deg, var(--em-800), var(--em-900));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+  font-synthesis: none;
+  transition: min-block-size 0.2s ease, block-size 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-500) 30%, var(--gold-300) 50%, var(--gold-500) 70%, transparent);
+  opacity: 0.7;
+}
+
+/* وضع الهيدر المدمج عند التمرير */
+.app-header.is-compact {
+  min-block-size: 56px;
+  block-size: 56px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+}
+.app-header.is-compact .header-center-basmala {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+/* مناطق الهيدر الثلاث */
+.header-zone-start {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  justify-self: start;
+}
+
+.header-brand-logo {
+  inline-size: 40px;
+  block-size: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--gold-300);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  flex-shrink: 0;
+}
+
+.header-title-btn {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-family: 'Reem Kufi', 'Cairo', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.3;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+  max-width: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .header-title-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+.header-title-btn span.title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* منطقة المركز: البسملة */
+.header-zone-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+}
+.header-center-basmala {
+  font-family: 'Amiri', 'Reem Kufi', serif;
+  font-size: 1.35rem;
+  color: var(--gold-300);
+  line-height: 1.7;
+  padding-block: 4px;
+  white-space: nowrap;
+  letter-spacing: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* منطقة النهاية: الإجراءات والمستخدم */
+.header-zone-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: end;
+}
+
+/* فاصل عمودي أنيق */
+.header-divider-v {
+  inline-size: 1px;
+  block-size: 26px;
+  background: rgba(255, 255, 255, 0.18);
+  margin-inline: 2px;
+}
+
+/* زر البحث في الهيدر */
+.header-search-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  block-size: 40px;
+  padding-inline: 14px 12px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-bd);
+  color: var(--ivory);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .header-search-pill:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-bd-hover);
+    color: #FFFFFF;
+  }
+}
+.header-search-pill kbd {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-family: inherit;
+  color: var(--gold-300);
+}
+
+/* رقاقة المزامنة (Sync Chip) - نص دائماً عاجي */
+.sync-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  block-size: 40px;
+  padding-inline: 12px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-bd);
+  color: var(--ivory) !important;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sync-chip:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-bd-hover);
+  }
+}
+.sync-chip-icon {
+  inline-size: 16px;
+  block-size: 16px;
+  display: grid;
+  place-items: center;
+}
+.sync-chip.status-synced .sync-chip-icon { color: #22C55E; }
+.sync-chip.status-syncing .sync-chip-icon { color: #F59E0B; }
+.sync-chip.status-waiting .sync-chip-icon { color: #EAB308; }
+.sync-chip.status-offline .sync-chip-icon { color: #9CA3AF; }
+.sync-chip.status-error .sync-chip-icon { color: #EF4444; }
+
+.sync-chip-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* رقاقة الحساب (User Account Chip) */
+.user-account-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  block-size: 44px;
+  padding-inline: 6px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-bd);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: start;
+}
+@media (hover: hover) and (pointer: fine) {
+  .user-account-chip:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-bd-hover);
+  }
+}
+.user-account-chip[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--gold-300);
+}
+
+.user-avatar-circle {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+  color: #382402;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+}
+
+.user-account-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.user-account-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.user-account-role {
+  font-size: 0.72rem;
+  color: var(--gold-300);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   8. القوائم المنبثقة (Popovers: User Menu, Sync Popover)
+   ============================================================ */
+.app-popover-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  inline-size: min(92vw, 330px);
+  max-block-size: calc(100dvh - 80px);
+  overflow-y: auto;
+  background: var(--bg-surface, #FFFFFF);
+  border-radius: 20px;
+  border: 1px solid var(--border-gold, rgba(201, 162, 75, 0.4));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  padding: 12px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform-origin: top left;
+  animation: popover-enter 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popover-enter {
+  from { opacity: 0; transform: scale(0.95) translateY(-6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.popover-group-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-muted, #7A8E85);
+  padding-inline: 10px;
+  margin-block: 6px 2px;
+}
+
+.popover-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary, #192A24);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  width: 100%;
+  text-align: start;
+  transition: background 0.15s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .popover-item:hover {
+    background: rgba(15, 76, 58, 0.08);
+    color: var(--em-800);
+  }
+}
+.popover-item svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--em-700);
+}
+.popover-item.danger {
+  color: #DC2626;
+}
+.popover-item.danger svg {
+  color: #DC2626;
+}
+@media (hover: hover) and (pointer: fine) {
+  .popover-item.danger:hover {
+    background: #FEE2E2;
+  }
+}
+
+.popover-divider {
+  block-size: 1px;
+  background: var(--border-subtle, rgba(15, 76, 58, 0.1));
+  margin-block: 4px;
+}
+
+/* استجابة الهيدر حسب المقاسات */
+@media (max-width: 1279px) {
+  .header-zone-center {
+    display: none !important;
+  }
+  .app-header {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (max-width: 1023px) {
+  .header-search-pill kbd,
+  .user-account-info,
+  .user-account-chip .chevron {
+    display: none !important;
+  }
+  .user-account-chip {
+    padding-inline: 6px;
+    block-size: 40px;
+  }
+  .header-divider-v {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    min-block-size: 56px;
+    block-size: 56px;
+    padding-inline: 12px;
+    grid-template-columns: 1fr auto;
+  }
+  .header-search-pill > span,
+  .sync-chip .sync-chip-label {
+    display: none !important;
+  }
+  .header-search-pill,
+  .sync-chip {
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .header-search-pill svg,
+  .sync-chip-icon svg {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+}

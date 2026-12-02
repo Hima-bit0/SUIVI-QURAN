@@ -1,0 +1,211 @@
+/**
+ * tokens.css — نظام المتغيرات والتصميم الكامل لمجلس القرآن الكريم (الإصدار الثالث)
+ * 100% عربي RTL — لا يحتوي على letter-spacing
+ * الألوان: الزمردي الأندلسي، الذهب العتيق، العاج الطبيعي، والورق المخطوط
+ */
+
+:root,
+html[data-theme="light"] {
+  /* --- باليت الألوان الأساسية: الزمردي --- */
+  --emerald-950: #06231A;
+  --emerald-900: #0B3B2D;
+  --emerald-850: #0D4535;
+  --emerald-800: #0F4C3A; /* اللون الرئيسي التاريخي */
+  --emerald-700: #15634D;
+  --emerald-600: #1F7A5C;
+  --emerald-500: #2A9371;
+  --emerald-400: #48B08D;
+  --emerald-200: #A7E0CB;
+  --emerald-100: #D6F2E7;
+  --emerald-50:  #EBF8F2;
+
+  /* --- باليت الذهب العتيق (التذهيب الإسلامي) --- */
+  --gold-700: #966C1E;
+  --gold-600: #B8892F;
+  --gold-500: #C9A24B; /* الذهب الكلاسيكي */
+  --gold-400: #D9B55C;
+  --gold-300: #E5CA82;
+  --gold-200: #F2E2B8;
+  --gold-100: #FBF4E4;
+  --gold-50:  #FDFBF5;
+
+  /* --- ألوان الأرضية والسطوح (فاتح - عاجي ناعم) --- */
+  --bg-page: #FAF6EC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FDFCFA;
+  --bg-surface-sunken: #F3ECE0;
+  --bg-card: #FFFFFF;
+  --bg-header: #0F4C3A;
+  --bg-header-gradient: linear-gradient(135deg, #0B3B2D 0%, #0F4C3A 60%, #15634D 100%);
+  --bg-hero: radial-gradient(circle at 80% 20%, rgba(201, 162, 75, 0.12) 0%, transparent 50%),
+             radial-gradient(circle at 20% 80%, rgba(15, 76, 58, 0.08) 0%, transparent 60%),
+             #FAF6EC;
+
+  /* --- ألوان النصوص والحبر --- */
+  --ink-primary: #192A24;
+  --ink-secondary: #485A52;
+  --ink-muted: #7A8E85;
+  --ink-on-primary: #FFFFFF;
+  --ink-on-gold: #382402;
+
+  /* --- الحدود والفواصل --- */
+  --border-subtle: rgba(15, 76, 58, 0.08);
+  --border-default: rgba(15, 76, 58, 0.15);
+  --border-strong: rgba(15, 76, 58, 0.28);
+  --border-gold: rgba(201, 162, 75, 0.4);
+
+  /* --- الألوان الوظيفية (حاضر / متأخر / غائب / معذور) --- */
+  --status-present: #15803D;
+  --status-present-bg: #DCFCE7;
+  --status-present-border: #86EFAC;
+  --status-present-text: #14532D;
+
+  --status-late: #D97706;
+  --status-late-bg: #FEF3C7;
+  --status-late-border: #FCD34D;
+  --status-late-text: #78350F;
+
+  --status-absent: #DC2626;
+  --status-absent-bg: #FEE2E2;
+  --status-absent-border: #FCA5A5;
+  --status-absent-text: #7F1D1D;
+
+  --status-excused: #4B5563;
+  --status-excused-bg: #F3F4F6;
+  --status-excused-border: #D1D5DB;
+  --status-excused-text: #1F2937;
+
+  /* --- الظلال الناعمة متعددة الطبقات بنفحة زمردية --- */
+  --shadow-xs: 0 1px 2px rgba(11, 59, 45, 0.05);
+  --shadow-sm: 0 2px 6px rgba(11, 59, 45, 0.06), 0 1px 2px rgba(11, 59, 45, 0.04);
+  --shadow-md: 0 6px 18px rgba(11, 59, 45, 0.08), 0 2px 6px rgba(11, 59, 45, 0.04);
+  --shadow-lg: 0 14px 32px rgba(11, 59, 45, 0.11), 0 4px 10px rgba(11, 59, 45, 0.05);
+  --shadow-xl: 0 22px 48px rgba(11, 59, 45, 0.15), 0 8px 16px rgba(11, 59, 45, 0.07);
+  --shadow-gold: 0 6px 20px rgba(201, 162, 75, 0.28);
+  --shadow-inner: inset 0 2px 4px rgba(11, 59, 45, 0.06);
+
+  /* --- نصف القطر (الاستدارة) --- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* --- الخطوط --- */
+  --font-kufi: 'Reem Kufi', 'Traditional Arabic', serif;
+  --font-cairo: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+  --font-amiri: 'Amiri', 'Traditional Arabic', serif;
+  --font-quran: 'Amiri Quran', 'Amiri', serif;
+
+  /* --- الأبعاد وارتفاعات الشرائط --- */
+  --header-height: 68px;
+  --nav-height: 64px;
+  --container-max-width: 1180px;
+
+  /* --- التدرجات الزخرفية --- */
+  --grad-primary: linear-gradient(135deg, #0B3B2D 0%, #15634D 100%);
+  --grad-gold: linear-gradient(135deg, #B8892F 0%, #D9B55C 50%, #C9A24B 100%);
+  --grad-gold-subtle: linear-gradient(135deg, rgba(201, 162, 75, 0.15) 0%, rgba(201, 162, 75, 0.05) 100%);
+  --grad-surface: linear-gradient(180deg, #FFFFFF 0%, #FDFCFA 100%);
+  --grad-arch: linear-gradient(180deg, rgba(15, 76, 58, 0.06) 0%, transparent 100%);
+}
+
+/* ============================================================
+   الوضع الليلي (Dark Theme) — سماء ليلية بلمسات زمردية وذهبية
+   ============================================================ */
+html[data-theme="dark"],
+.dark {
+  --bg-page: #081410;
+  --bg-surface: #10221B;
+  --bg-surface-elevated: #162C24;
+  --bg-surface-sunken: #0B1813;
+  --bg-card: #10221B;
+  --bg-header: #071611;
+  --bg-header-gradient: linear-gradient(135deg, #05140F 0%, #0A221A 60%, #0F3327 100%);
+  --bg-hero: radial-gradient(circle at 80% 20%, rgba(201, 162, 75, 0.12) 0%, transparent 50%),
+             radial-gradient(circle at 20% 80%, rgba(31, 122, 92, 0.15) 0%, transparent 60%),
+             #081410;
+
+  --ink-primary: #F0FAF5;
+  --ink-secondary: #B1CCC0;
+  --ink-muted: #769588;
+  --ink-on-primary: #FFFFFF;
+  --ink-on-gold: #1A1102;
+
+  --border-subtle: rgba(167, 224, 203, 0.08);
+  --border-default: rgba(167, 224, 203, 0.14);
+  --border-strong: rgba(167, 224, 203, 0.25);
+  --border-gold: rgba(217, 181, 92, 0.35);
+
+  --status-present: #22C55E;
+  --status-present-bg: rgba(34, 197, 94, 0.16);
+  --status-present-border: rgba(34, 197, 94, 0.35);
+  --status-present-text: #86EFAC;
+
+  --status-late: #F59E0B;
+  --status-late-bg: rgba(245, 158, 11, 0.16);
+  --status-late-border: rgba(245, 158, 11, 0.35);
+  --status-late-text: #FDE68A;
+
+  --status-absent: #EF4444;
+  --status-absent-bg: rgba(239, 68, 68, 0.16);
+  --status-absent-border: rgba(239, 68, 68, 0.35);
+  --status-absent-text: #FCA5A5;
+
+  --status-excused: #9CA3AF;
+  --status-excused-bg: rgba(156, 163, 175, 0.16);
+  --status-excused-border: rgba(156, 163, 175, 0.35);
+  --status-excused-text: #E5E7EB;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 22px 48px rgba(0, 0, 0, 0.7);
+  --shadow-gold: 0 6px 20px rgba(201, 162, 75, 0.2);
+
+  --grad-surface: linear-gradient(180deg, #10221B 0%, #0D1C16 100%);
+  --grad-arch: linear-gradient(180deg, rgba(201, 162, 75, 0.08) 0%, transparent 100%);
+}
+
+/* ============================================================
+   الوضع الورقي الدافئ (Warm Paper / Sepia) — طابع المخطوطات الأندلسية
+   ============================================================ */
+html[data-theme="paper"],
+.theme-paper {
+  --bg-page: #F4EEDB;
+  --bg-surface: #FAF5E8;
+  --bg-surface-elevated: #FDF9F0;
+  --bg-surface-sunken: #ECE2C8;
+  --bg-card: #FAF5E8;
+  --bg-header: #2B4237;
+  --bg-header-gradient: linear-gradient(135deg, #22372E 0%, #2B4237 60%, #3B5A4B 100%);
+  --bg-hero: radial-gradient(circle at 80% 20%, rgba(184, 137, 47, 0.15) 0%, transparent 50%),
+             radial-gradient(circle at 20% 80%, rgba(43, 66, 55, 0.10) 0%, transparent 60%),
+             #F4EEDB;
+
+  --ink-primary: #29241E;
+  --ink-secondary: #574E43;
+  --ink-muted: #857867;
+  --ink-on-primary: #FAF5E8;
+
+  --border-subtle: rgba(184, 137, 47, 0.12);
+  --border-default: rgba(184, 137, 47, 0.24);
+  --border-strong: rgba(184, 137, 47, 0.45);
+  --border-gold: rgba(184, 137, 47, 0.6);
+
+  --shadow-sm: 0 2px 6px rgba(60, 45, 20, 0.08);
+  --shadow-md: 0 6px 18px rgba(60, 45, 20, 0.11);
+  --shadow-lg: 0 14px 32px rgba(60, 45, 20, 0.15);
+
+  --grad-surface: linear-gradient(180deg, #FAF5E8 0%, #F5EEDB 100%);
+}
+
+/* ============================================================
+   درجات أحجام الخط (Font Size Scaling)
+   ============================================================ */
+html[data-font-size="small"] { font-size: 14.5px; }
+html[data-font-size="normal"] { font-size: 16px; }
+html[data-font-size="large"] { font-size: 17.5px; }
+html[data-font-size="huge"] { font-size: 19px; }

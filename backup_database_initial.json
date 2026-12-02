@@ -1,0 +1,193 @@
+{
+  "majalis": [
+    {
+      "id": "1795392695127-q3ne1ao5j",
+      "name": "المجلس الأول",
+      "color": "#0F4C3A",
+      "icon": "",
+      "active": true,
+      "defaultStartTime": "19:00",
+      "lateThresholdMin": 15,
+      "createdAt": "2026-11-23T00:11:35.127Z",
+      "updatedAt": "2026-11-23T00:11:35.127Z",
+      "viewToken": "f0bbfe89a3d13849a82954565ffe5f5d",
+      "personalTokens": {},
+      "sharingEnabled": false,
+      "privacyLevel": 2,
+      "sections": {
+        "calendar": true,
+        "rankings": true,
+        "heatmap": true,
+        "charts": true
+      }
+    }
+  ],
+  "members": [
+    {
+      "id": "1795392695172-69wvfv7lw",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "إبراهيم فرحات شريف",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.172Z"
+    },
+    {
+      "id": "1795392695172-l0bc84nf6",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "محمد أمل",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.172Z"
+    },
+    {
+      "id": "1795392695173-9dd6qh2h3",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "أمين جنان",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.173Z"
+    },
+    {
+      "id": "1795392695174-67a0yum8m",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "أنس ماجد",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.174Z"
+    },
+    {
+      "id": "1795392695176-qjz9t3nfy",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "إبراهيم كسير",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.176Z"
+    },
+    {
+      "id": "1795392695176-xa8c6mxks",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "عزيز القاسمي",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.176Z"
+    },
+    {
+      "id": "1795392695177-9wq6n3mcb",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "إسماعيل الجلالي",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.177Z"
+    },
+    {
+      "id": "1795392695178-2xoo8enyh",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "رضوان الشقر",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.178Z"
+    },
+    {
+      "id": "1795392695178-noqf7ajb9",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "مجد السعيدي",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.178Z"
+    },
+    {
+      "id": "1795392695178-x0ml9hqla",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "أحمد أباضة",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.178Z"
+    },
+    {
+      "id": "1795392695178-xle9mu8t4",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "محمد عفيف",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.178Z"
+    },
+    {
+      "id": "1795392695179-0prq49wvh",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "نور الدين اتبلا",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.179Z"
+    },
+    {
+      "id": "1795392695179-6tns0fd8r",
+      "majlisId": "1795392695127-q3ne1ao5j",
+      "name": "أوعلي عثمان",
+      "active": true,
+      "phone": "",
+      "note": "",
+      "addedAt": "2026-11-23",
+      "updatedAt": "2026-11-23T00:11:35.180Z"
+    }
+  ],
+  "sessions": [],
+  "attendance": [],
+  "schedules": [],
+  "settings": [
+    {
+      "key": "appVersion",
+      "value": "2"
+    }
+  ],
+  "users": [
+    {
+      "id": "user_hima",
+      "username": "hima",
+      "name": "المشرف العام (HIMA)",
+      "role": "super_admin",
+      "majalis": [
+        "all"
+      ],
+      "permissions": {
+        "takeAttendance": true,
+        "editPastSessions": true,
+        "manageMembers": true,
+        "manageSchedule": true,
+        "share": true
+      },
+      "active": true,
+      "salt": "zpWLVYtcgHiWk7g6",
+      "passwordHash": "656b41adcfc0fdc04000bd0707ddba2cb260a4b1e88b3da8d5ef55c8fb14cf49",
+      "mustChangePassword": true,
+      "createdAt": "2026-11-23T00:11:35.148Z",
+      "lastLogin": null
+    }
+  ],
+  "loginLog": [],
+  "auditLog": [],
+  "syncQueue": []
+}

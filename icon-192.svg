@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#0F4C3A" rx="40"/>
+  <!-- هلال -->
+  <circle cx="96" cy="80" r="45" fill="#C9A24B"/>
+  <circle cx="110" cy="70" r="38" fill="#0F4C3A"/>
+  <!-- نجمة صغيرة -->
+  <polygon points="130,55 133,65 143,65 135,71 138,81 130,75 122,81 125,71 117,65 127,65"
+           fill="#C9A24B"/>
+  <!-- نص عربي تحت -->
+  <text x="96" y="148" text-anchor="middle" fill="#FAF6EC"
+        font-family="Arial" font-size="18" font-weight="bold">مجلس</text>
+  <text x="96" y="170" text-anchor="middle" fill="#C9A24B"
+        font-family="Arial" font-size="13">القرآن</text>
+</svg>

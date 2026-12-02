@@ -1,0 +1,804 @@
+/* ============================================================
+   mobile.css — Responsive Mobile v3.1
+   مجلس القرآن الكريم — RTL نقي — نقاط الكسر: ≤640px هاتف
+   ============================================================ */
+
+/* ============================================================
+   1. نقطة الكسر الأساسية: متغيرات المحمول
+   ============================================================ */
+@media (max-width: 640px) {
+  :root {
+    --header-height: 56px;
+    --nav-height: 64px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* ============================================================
+   2. EN-TÊTE MOBILE (≤640px) — une ligne, 56px
+   ============================================================ */
+@media (max-width: 640px) {
+  .app-header {
+    min-block-size: 56px !important;
+    block-size: 56px !important;
+    height: calc(var(--header-height, 56px) + env(safe-area-inset-top, 0px)) !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-inline: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  /* Basmala masquée sur mobile — reste dans le héros de la page publique */
+  .header-zone-center,
+  .header-center-basmala,
+  .header-basmala {
+    display: none !important;
+  }
+
+  /* Conteneur début (droite RTL) : icône + sélecteur */
+  .header-zone-start,
+  .header-start {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .header-title-btn {
+    font-size: 0.95rem !important;
+    padding: 2px 4px !important;
+    max-width: 100% !important;
+  }
+  .header-title-btn span.title-text {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Conteneur fin (gauche RTL) : sync + search + ⋮ */
+  .header-zone-end,
+  .header-end-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Éléments masqués sur mobile */
+  .header-search-pill > span,
+  .header-search-pill kbd,
+  .sync-chip .sync-chip-label,
+  .user-account-chip,
+  .header-divider-v,
+  #header-theme-toggle-btn,
+  #header-alerts-btn {
+    display: none !important;
+  }
+
+  .sync-chip .sync-chip-icon {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #header-more-btn {
+    display: inline-grid !important;
+  }
+
+  .header-search-pill,
+  .sync-chip,
+  #header-more-btn {
+    inline-size: 44px !important;
+    block-size: 44px !important;
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    transition: background 0.15s;
+  }
+
+  .header-icon-btn:active {
+    background: rgba(255,255,255,0.28);
+  }
+
+  /* Masquer les boutons desktop dans l'en-tête sur mobile */
+  .header-desktop-only {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   3. POINT DE SYNCHRONISATION
+   ============================================================ */
+.sync-dot {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  border-radius: 50%;
+  background: #888;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+  display: inline-block;
+}
+
+.sync-dot.synced  { background: #16A34A; }
+.sync-dot.syncing { background: #C9A24B; animation: syncPulse 1.2s ease-in-out infinite; }
+.sync-dot.error   { background: #DC2626; }
+.sync-dot.offline { background: #9CA3AF; }
+
+@keyframes syncPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ============================================================
+   4. MENU ⋮ (More Menu)
+   ============================================================ */
+.more-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1049;
+  background: rgba(0, 0, 0, 0.18);
+  animation: backdropFadeIn 0.15s ease;
+}
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.more-menu-panel {
+  position: fixed;
+  z-index: 1050;
+  min-width: min(92vw, 320px);
+  max-width: 320px;
+  background: var(--bg-card, #fff);
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0,0,0,0.1);
+  padding: 0.4rem 0;
+  transform-origin: top left;
+  animation: menuOpen 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  max-height: calc(100dvh - 72px - 24px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.more-menu-panel::-webkit-scrollbar { display: none; }
+
+@keyframes menuOpen {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.more-menu-section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted, #7A9183);
+  padding: 0.65rem 1.1rem 0.25rem;
+  text-transform: uppercase;
+}
+
+.more-menu-sep {
+  height: 1px;
+  background: var(--border-color, rgba(15,76,58,0.12));
+  margin: 0.3rem 0;
+}
+
+.more-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0 1.1rem;
+  cursor: pointer;
+  color: var(--text-primary, #1A2E25);
+  font-size: 0.95rem;
+  font-family: var(--font-body, 'Cairo', sans-serif);
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: start;
+  transition: background 0.12s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .more-menu-item:hover {
+    background: var(--color-cream-dark, #F0E9D8);
+  }
+  .more-menu-item.danger:hover {
+    background: rgba(220,38,38,0.08);
+  }
+}
+.more-menu-item:focus-visible {
+  background: var(--color-cream-dark, #F0E9D8);
+  outline: none;
+}
+
+.more-menu-item.danger { color: var(--color-absent, #DC2626); }
+
+.more-menu-item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more-menu-item-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary, #4A6355);
+}
+
+.more-menu-avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  background: var(--color-primary, #0F4C3A);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading, 'Reem Kufi', serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.more-menu-role-badge {
+  font-size: 0.65rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.4rem;
+  background: var(--color-gold, #C9A24B);
+  color: #fff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.more-menu-account-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  min-height: 64px;
+  border-bottom: 1px solid var(--border-color, rgba(15,76,58,0.12));
+  margin-bottom: 0.3rem;
+}
+
+.more-menu-account-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.more-menu-account-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more-menu-account-link {
+  font-size: 0.78rem;
+  color: var(--color-primary);
+  cursor: pointer;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+}
+
+/* Contrôle de thème segmenté dans le menu */
+.more-menu-theme-control {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--color-cream-dark, #F0E9D8);
+  border-radius: 10px;
+  padding: 3px;
+  flex: 1;
+}
+
+.more-menu-theme-btn {
+  flex: 1;
+  min-height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+
+.more-menu-theme-btn.active {
+  background: var(--bg-card, #fff);
+  color: var(--color-primary);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* ============================================================
+   5. BARRE DE NAVIGATION INFÉRIEURE
+   ============================================================ */
+.bottom-nav {
+  height: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.nav-btn {
+  min-height: 48px;
+  white-space: nowrap;
+  position: relative;
+}
+
+.nav-label {
+  white-space: nowrap;
+  font-size: 0.72rem;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60px;
+}
+
+/* Pilule d'indicateur actif animée */
+.nav-btn.active::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 30px;
+  background: var(--color-present-bg, rgba(22,163,74,0.12));
+  border-radius: 10px;
+  z-index: -1;
+  transition: opacity 0.2s ease;
+}
+
+/* ============================================================
+   6. CONTENU PRINCIPAL — padding correct pour barre+safe-area
+   ============================================================ */
+.main-content {
+  margin-top: 0 !important;
+  padding-top: 16px !important;
+  padding-bottom: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 24px) !important;
+  min-height: calc(100dvh - 56px - 64px);
+}
+
+body.keyboard-open .bottom-nav {
+  transform: translateY(100%);
+}
+
+/* ============================================================
+   7. HÉROS DU مجلس — mobile
+   ============================================================ */
+@media (max-width: 640px) {
+  /* Carte arche */
+  .v3-majlis-card {
+    border-radius: var(--radius-md, 1rem) !important;
+    margin-inline: 0 !important;
+  }
+
+  .v3-card-arch {
+    padding: 0 0.75rem !important;
+    height: auto !important;
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .v3-card-arch-symbol {
+    width: 40px !important;
+    height: 40px !important;
+    margin-top: 16px !important;
+  }
+
+  /* Boutons action hero : nowrap obligatoire */
+  #v3-record-attendance-btn,
+  #v3-share-majlis-btn {
+    white-space: nowrap !important;
+    min-height: 44px !important;
+    font-size: 0.82rem !important;
+    padding: 0.4rem 0.75rem !important;
+  }
+
+  /* Info chips compacts */
+  .v3-chip {
+    font-size: 0.75rem !important;
+    padding: 0.2rem 0.5rem !important;
+    white-space: nowrap;
+  }
+
+  /* Layout héros : anneau + nom en flex-wrap */
+  .v3-hero-body {
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+  }
+
+  .v3-hero-ring {
+    flex-shrink: 0;
+    margin: 0 auto;
+  }
+
+  /* Grille de stats 2 colonnes sur mobile */
+  .v3-stats-auto-grid,
+  [style*="repeat(auto-fit, minmax(180px"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.6rem !important;
+  }
+
+  .v3-stat-tile {
+    padding: 0.75rem !important;
+  }
+
+  .v3-stat-tile-val {
+    font-size: 1.1rem !important;
+  }
+
+  .v3-stat-tile-lbl {
+    font-size: 0.72rem !important;
+  }
+
+  /* Nom du مجلس — 2 lignes max */
+  .v3-majlis-name {
+    font-size: 1.3rem !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Description 2 lignes max */
+  .v3-majlis-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ============================================================
+   8. ONGLETS DU مجلس — défilement avec snap
+   ============================================================ */
+.v3-tabs-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* Masques de bord en dégradé */
+  mask-image: linear-gradient(to left, transparent 0, #000 2rem, #000 calc(100% - 2rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 2rem, #000 calc(100% - 2rem), transparent 100%);
+}
+
+.v3-tabs-scroll::-webkit-scrollbar { display: none; }
+
+.v3-tab-pill {
+  scroll-snap-align: start;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .v3-tabs-scroll {
+    gap: 0.35rem !important;
+    padding: 0.5rem 1rem !important;
+  }
+
+  .v3-tab-pill {
+    font-size: 0.8rem !important;
+    padding: 0.4rem 0.75rem !important;
+    min-height: 36px;
+  }
+}
+
+/* ============================================================
+   9. LISTES MEMBRES ET SÉANCES
+   ============================================================ */
+@media (max-width: 640px) {
+  /* Lignes de liste : 56px min */
+  .member-row,
+  .session-row,
+  .v3-list-row {
+    min-height: 56px;
+    padding: 0.6rem 0.75rem;
+  }
+
+  /* Nom avec ellipsis sur une ligne */
+  .member-name,
+  .v3-name-cell {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Tableaux larges : scroll horizontal propre */
+  .v3-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  /* Première colonne collante */
+  .v3-table-sticky-col {
+    position: sticky;
+    inset-inline-start: 0;
+    background: var(--bg-card, #fff);
+    z-index: 1;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.06);
+  }
+
+  /* Grille de stats en 2 colonnes */
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.6rem !important;
+  }
+}
+
+/* ============================================================
+   10. MODALES — Bottom sheets sur mobile
+   ============================================================ */
+@media (max-width: 640px) {
+  .modal-overlay {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .modal-container {
+    border-radius: 20px 20px 0 0 !important;
+    max-height: 90dvh !important;
+    overflow-y: auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Poignée de bottom sheet */
+  .modal-container::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-color, rgba(15,76,58,0.2));
+    margin: 0.6rem auto 0.4rem;
+  }
+
+  /* Bouton principal collant en bas */
+  .modal-footer-sticky {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-card, #fff);
+    padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border-color);
+    margin-inline: -1.25rem;
+  }
+}
+
+/* ============================================================
+   11. FORMULAIRES MOBILES
+   ============================================================ */
+@media (max-width: 640px) {
+  .form-input,
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="number"],
+  input[type="tel"],
+  textarea,
+  select {
+    font-size: 16px !important; /* Évite le zoom iOS */
+    min-height: 48px;
+  }
+}
+
+/* ============================================================
+   12. GRAPHIQUES
+   ============================================================ */
+@media (max-width: 640px) {
+  canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .chart-container {
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* ============================================================
+   13. PAGE PUBLIQUE — mobile
+   ============================================================ */
+@media (max-width: 640px) {
+  .v3-features-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  .v3-steps-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  .v3-quote-band {
+    padding: 1.75rem 1rem !important;
+    margin: 2rem 0 !important;
+  }
+
+  .v3-quote-text {
+    font-size: clamp(1rem, 4vw, 1.3rem) !important;
+  }
+
+  .v3-quote-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .v3-footer-inner {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* ============================================================
+   14. DÉPASSEMENT HORIZONTAL — garde-fou
+   ============================================================ */
+/* Interdit de masquer avec overflow-x:hidden sur html/body — corriger la cause */
+/* Ce clip est un filet de sécurité UNIQUEMENT */
+.view-container,
+.main-content > * {
+  max-width: 100%;
+}
+
+/* Flex children : min-width:0 pour éviter le débordement */
+[style*="display:flex"] > *,
+.flex-child {
+  min-width: 0;
+}
+
+/* ============================================================
+   15. BOUTON FLOTTANT D'ACTION (FAB) — تسجيل الحضور
+   ============================================================ */
+.fab-btn {
+  position: fixed;
+  inset-inline-start: 1rem;
+  bottom: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 0.75rem);
+  z-index: 90;
+  background: var(--color-gold, #C9A24B);
+  color: var(--color-primary, #0F4C3A);
+  border: none;
+  border-radius: 28px;
+  height: 56px;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(201,162,75,0.5);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.fab-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 8px rgba(201,162,75,0.4);
+}
+
+.fab-btn.icon-only {
+  border-radius: 50%;
+  width: 56px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* FAB masqué au défilement (géré par JS) */
+.fab-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+/* ============================================================
+   16. TEXTE MINIMUM ET CIBLES TACTILES
+   ============================================================ */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+
+  /* Texte secondaire minimum 13px */
+  .text-sm, .v3-stat-tile-lbl, .nav-label, .v3-chip {
+    font-size: max(0.8rem, 13px);
+  }
+
+  /* Toutes les cibles tactiles */
+  button, a, [role="button"] {
+    min-height: 44px;
+  }
+
+  /* Mais les icônes-only peuvent être 36px si aria-label présent */
+  .header-icon-btn,
+  .more-menu-icon-btn {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}
+
+/* ============================================================
+   17. DESKTOP — pas de changement (≥1024px)
+   ============================================================ */
+@media (min-width: 1024px) {
+  .header-end-actions {
+    display: flex;
+  }
+
+  .header-mobile-only {
+    display: none !important;
+  }
+
+  /* Sur desktop, le menu ⋮ est ancré en haut à gauche */
+  .more-menu-panel {
+    transform-origin: top left;
+  }
+}
+
+/* ============================================================
+   18. ACCESSIBILITÉ — focus visible
+   ============================================================ */
+.more-menu-item:focus-visible,
+.header-icon-btn:focus-visible,
+.nav-btn:focus-visible {
+  outline: 2px solid var(--color-gold, #C9A24B);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   19. PONT DE SYNCHRONISATION — toast état
+   ============================================================ */
+.sync-toast {
+  position: fixed;
+  bottom: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 0.5rem);
+  inset-inline-start: 50%;
+  transform: translateX(50%); /* RTL: 50% pas -50% */
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: toastIn 0.2s ease;
+  white-space: nowrap;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(50%) translateY(0); }
+}
